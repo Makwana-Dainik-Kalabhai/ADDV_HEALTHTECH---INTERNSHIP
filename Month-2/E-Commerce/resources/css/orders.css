@@ -1,0 +1,236 @@
+/* ==========================================================================
+   orders.css — styles used only on the order history page
+   (layout mostly from Bootstrap utilities; shared pieces live in index.css,
+   layout.css and empty-state.css)
+   ========================================================================== */
+
+.orders-section {
+    padding: 2.5rem 0 4rem;
+    min-height: 60vh;
+}
+
+.orders-section .breadcrumb a {
+    color: var(--text-muted);
+}
+
+.orders-section .breadcrumb a:hover {
+    color: var(--primary);
+}
+
+.orders-section .breadcrumb-item.active {
+    color: var(--primary);
+    font-weight: 600;
+}
+
+/* ---------- Filters ---------- */
+.order-filters .nav-link {
+    color: var(--text-muted);
+    font-weight: 600;
+    border-radius: 50px;
+    padding: 0.5rem 1.1rem;
+}
+
+.order-filters .nav-link:hover {
+    color: var(--primary);
+    background: var(--primary-soft);
+}
+
+.order-filters .nav-link.active {
+    color: #fff;
+    background: var(--primary);
+}
+
+.order-search {
+    max-width: 320px;
+}
+
+.order-search .form-control,
+.order-search .input-group-text {
+    border-color: var(--border);
+    box-shadow: none;
+}
+
+.order-search .form-control:focus {
+    border-color: var(--primary);
+}
+
+@media (max-width: 991.98px) {
+    .order-search {
+        max-width: none;
+    }
+}
+
+/* ---------- Order card ---------- */
+.order-card {
+    overflow: hidden;
+    transition: var(--transition);
+}
+
+.order-card:hover {
+    box-shadow: var(--shadow) !important;
+}
+
+.order-head {
+    background: var(--bg);
+    border-bottom: 1px solid var(--border);
+}
+
+.order-head small {
+    display: block;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+}
+
+.order-head strong {
+    font-size: 0.95rem;
+    color: var(--secondary);
+}
+
+/* Items */
+.order-thumb {
+    width: 72px;
+    height: 72px;
+    object-fit: cover;
+    background: #f1f5f9;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+}
+
+@media (min-width: 576px) {
+    .order-thumb {
+        width: 88px;
+        height: 88px;
+    }
+}
+
+.item-link:hover {
+    color: var(--primary) !important;
+}
+
+/* Progress steps */
+.order-steps {
+    position: relative;
+}
+
+.order-steps::before {
+    content: "";
+    position: absolute;
+    top: 17px;
+    left: 12.5%;
+    right: 12.5%;
+    height: 2px;
+    background: var(--border);
+}
+
+.order-steps li {
+    position: relative;
+    z-index: 1;
+    flex: 1;
+    text-align: center;
+}
+
+.order-steps li span {
+    width: 36px;
+    height: 36px;
+    margin: 0 auto 0.35rem;
+    display: grid;
+    place-items: center;
+    font-size: 0.95rem;
+    color: var(--text-muted);
+    background: var(--surface);
+    border: 2px solid var(--border);
+    border-radius: 50%;
+}
+
+.order-steps li small {
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--text-muted);
+}
+
+.order-steps li.done span {
+    color: #fff;
+    background: var(--success);
+    border-color: var(--success);
+}
+
+.order-steps li.done small {
+    color: var(--success);
+    font-weight: 700;
+}
+
+.order-steps li.current span {
+    box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.2);
+}
+
+/* Expand button */
+.view-details .chev {
+    transition: transform 0.3s ease;
+}
+
+.view-details[aria-expanded="true"] .chev {
+    transform: rotate(180deg);
+}
+
+/* Details panel */
+.order-details {
+    background: #fbfcfe;
+}
+
+.detail-box {
+    padding: 1.1rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+}
+
+.detail-box h4 {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.8rem;
+    font-size: 0.9rem;
+}
+
+.detail-box h4 i {
+    color: var(--primary);
+}
+
+.detail-list>div {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.4rem 0;
+    font-size: 0.85rem;
+    border-bottom: 1px dashed var(--border);
+}
+
+.detail-list>div:last-child {
+    border-bottom: 0;
+}
+
+.detail-list dt {
+    font-weight: 500;
+    color: var(--text-muted);
+}
+
+.detail-list dd {
+    margin: 0;
+    font-weight: 600;
+    color: var(--secondary);
+    text-align: right;
+}
+
+.detail-list .total {
+    padding-top: 0.7rem;
+}
+
+.detail-list .total dt,
+.detail-list .total dd {
+    font-size: 1rem;
+    font-weight: 800;
+    color: var(--secondary);
+}

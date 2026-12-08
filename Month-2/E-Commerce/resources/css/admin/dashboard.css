@@ -1,0 +1,136 @@
+/* ---------- Stat cards ---------- */
+.stat-card {
+    transition: var(--transition);
+}
+
+.stat-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow) !important;
+}
+
+.stat-value {
+    font-size: clamp(1.35rem, 2.4vw, 1.8rem);
+    font-weight: 800;
+    color: var(--secondary);
+    line-height: 1.25;
+}
+
+.stat-icon {
+    width: 46px;
+    height: 46px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    font-size: 1.3rem;
+    color: #fff;
+    border-radius: 14px;
+}
+
+.ic-primary {
+    background: linear-gradient(135deg, var(--primary), #7c3aed);
+}
+
+.ic-success {
+    background: linear-gradient(135deg, #10b981, #059669);
+}
+
+.ic-info {
+    background: linear-gradient(135deg, #0ea5e9, #0369a1);
+}
+
+.ic-warning {
+    background: linear-gradient(135deg, #f59e0b, #d97706);
+}
+
+.trend {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.2rem;
+    padding: 0.1rem 0.5rem;
+    font-weight: 700;
+    border-radius: 50px;
+}
+
+.trend.up {
+    color: #047857;
+    background: #d1fae5;
+}
+
+.trend.down {
+    color: #b91c1c;
+    background: #fee2e2;
+}
+
+/* ---------- Charts ---------- */
+.chart-box {
+    position: relative;
+    height: 300px;
+}
+
+.chart-box-sm {
+    height: 190px;
+}
+
+.legend-dot {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    margin-right: 0.4rem;
+    border-radius: 50%;
+}
+
+.range-group .btn {
+    color: var(--text-muted);
+    border-color: var(--border);
+    font-weight: 600;
+}
+
+.range-group .btn.active {
+    color: #fff;
+    background: var(--primary);
+    border-color: var(--primary);
+}
+
+/* ---------- Tables & lists ---------- */
+.admin-table thead th {
+    padding: 0.75rem 0.9rem;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    background: var(--bg);
+    border-bottom: 0;
+    white-space: nowrap;
+}
+
+.admin-table thead th:first-child {
+    border-radius: 10px 0 0 10px;
+}
+
+.admin-table thead th:last-child {
+    border-radius: 0 10px 10px 0;
+}
+
+.admin-table td {
+    padding: 0.9rem;
+    font-size: 0.9rem;
+    white-space: nowrap;
+}
+
+.prod-thumb {
+    width: 52px;
+    height: 52px;
+    flex-shrink: 0;
+    object-fit: cover;
+    border-radius: 12px;
+    background: #f1f5f9;
+}
+
+.prod-thumb-ph {
+    display: grid;
+    place-items: center;
+    font-size: 1.3rem;
+    color: var(--primary);
+    background: var(--primary-soft);
+}

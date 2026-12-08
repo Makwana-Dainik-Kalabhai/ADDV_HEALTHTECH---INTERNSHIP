@@ -1,0 +1,78 @@
+.form-field label {
+    display: block;
+    margin-bottom: 0.4rem;
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--secondary);
+}
+
+.input-wrap {
+    position: relative;
+}
+
+.input-wrap i {
+    position: absolute;
+    left: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-muted);
+    transition: var(--transition);
+    pointer-events: none;
+}
+
+.input-wrap input {
+    width: 100%;
+    padding: 0.75rem 1rem 0.75rem 2.7rem;
+    font-size: 0.95rem;
+    color: var(--text);
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    outline: none;
+    transition: var(--transition);
+}
+
+.input-wrap input::placeholder {
+    color: #94a3b8;
+}
+
+.input-wrap input:focus {
+    background: var(--surface);
+    border-color: var(--primary);
+    box-shadow: 0 0 0 4px var(--primary-soft);
+}
+
+.input-wrap:focus-within i {
+    color: var(--primary);
+}
+
+/* Textarea variant */
+.input-wrap textarea {
+    width: 100%;
+    min-height: 150px;
+    padding: 0.75rem 1rem 0.75rem 2.7rem;
+    font-family: inherit;
+    font-size: 0.95rem;
+    color: var(--text);
+    resize: vertical;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    outline: none;
+    transition: var(--transition);
+}
+
+.input-wrap textarea::placeholder {
+    color: #94a3b8;
+}
+
+.input-wrap textarea:focus {
+    background: var(--surface);
+    border-color: var(--primary);
+    box-shadow: 0 0 0 4px var(--primary-soft);
+}
+
+.input-wrap.is-textarea i {
+    top: 1.1rem;
+    transform: none;
+}

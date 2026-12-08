@@ -1,0 +1,322 @@
+/* ==========================================================================
+   cart.css — styles used only on cart.html
+   (layout mostly from Bootstrap utilities; shared pieces live in index.css,
+   layout.css, search-dropdown.css and empty-state.css)
+   ========================================================================== */
+
+.cart-section {
+    padding: 2.5rem 0 4rem;
+    min-height: 60vh;
+}
+
+/* Heading */
+.cart-heading h1 {
+    font-size: clamp(1.6rem, 3.5vw, 2.2rem);
+    margin-bottom: 0.3rem;
+}
+
+.cart-heading .breadcrumb a {
+    color: var(--text-muted);
+}
+
+.cart-heading .breadcrumb a:hover {
+    color: var(--primary);
+}
+
+.cart-heading .breadcrumb-item.active {
+    color: var(--primary);
+    font-weight: 600;
+}
+
+/* Cart item */
+.cart-thumb {
+    width: 92px;
+    height: 92px;
+    object-fit: cover;
+    background: #f1f5f9;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    transition: var(--transition);
+}
+
+.cart-item:hover .cart-thumb {
+    transform: scale(1.04);
+}
+
+.cart-item .item-name:hover {
+    color: var(--primary) !important;
+}
+
+.cart-item:last-child {
+    margin-bottom: 0 !important;
+    padding-bottom: 0 !important;
+    border-bottom: 0 !important;
+}
+
+@media (min-width: 576px) {
+    .cart-thumb {
+        width: 120px;
+        height: 120px;
+    }
+}
+
+.remove-item {
+    width: 34px;
+    height: 34px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    padding: 0;
+    color: var(--text-muted);
+    transition: var(--transition);
+}
+
+.remove-item:hover {
+    background: var(--danger);
+    color: #fff;
+}
+
+.save-later {
+    padding: 0;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--primary);
+    text-decoration: none;
+}
+
+.save-later:hover {
+    color: var(--primary-dark);
+    text-decoration: underline;
+}
+
+/* Quantity stepper */
+.cart-qty {
+    width: 124px;
+}
+
+.cart-qty .btn {
+    color: var(--secondary);
+    border-color: var(--border);
+    background: var(--surface);
+}
+
+.cart-qty .btn:hover {
+    background: var(--primary-soft);
+    color: var(--primary);
+}
+
+.cart-qty input {
+    font-weight: 600;
+    border-color: var(--border);
+    box-shadow: none;
+}
+
+.cart-qty input:focus {
+    border-color: var(--primary);
+}
+
+/* Free shipping progress */
+.free-ship .progress {
+    height: 8px;
+    background: var(--border);
+}
+
+.free-ship .progress-bar {
+    background: linear-gradient(90deg, var(--accent), var(--success));
+    transition: width 0.4s ease;
+}
+
+/* Order summary */
+@media (min-width: 992px) {
+    .cart-summary {
+        position: sticky;
+        top: 90px;
+    }
+}
+
+.summary-total {
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: var(--secondary);
+}
+
+.coupon-chip {
+    background: var(--primary-soft);
+    color: var(--primary);
+    font-weight: 700;
+    letter-spacing: 0.04em;
+}
+
+.coupon-form .form-control {
+    border-color: var(--border);
+    box-shadow: none;
+    text-transform: uppercase;
+}
+
+.coupon-form .form-control::placeholder {
+    text-transform: none;
+}
+
+.coupon-form .form-control:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px var(--primary-soft);
+}
+
+.pay-icons {
+    font-size: 1.7rem;
+    color: var(--text-muted);
+}
+
+/* Empty cart (base look comes from empty-state.css) */
+.empty-cart {
+    max-width: 580px;
+}
+
+/* ==========================================================================
+   ADD TO THE END OF resources/css/cart.css
+   Delivery address selection + payment method toggle
+   ========================================================================== */
+
+/* Step number badge in section headings */
+.step-num {
+    width: 28px;
+    height: 28px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: #fff;
+    background: var(--primary);
+    border-radius: 50%;
+}
+
+/* ---------- Address option cards (radio + label) ---------- */
+.address-option {
+    position: relative;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    margin: 0;
+    padding: 1.1rem 1.1rem 1.1rem 1.1rem;
+    cursor: pointer;
+    background: var(--surface);
+    border: 2px solid var(--border);
+    border-radius: var(--radius);
+    transition: var(--transition);
+}
+
+.address-option:hover {
+    border-color: #a5b4fc;
+    box-shadow: var(--shadow-sm);
+}
+
+.btn-check:checked+.address-option {
+    border-color: var(--primary);
+    background: var(--primary-soft);
+    box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.12);
+}
+
+.btn-check:focus-visible+.address-option {
+    box-shadow: 0 0 0 4px var(--primary-soft);
+}
+
+.address-check {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 24px;
+    height: 24px;
+    display: grid;
+    place-items: center;
+    font-size: 0.8rem;
+    color: #fff;
+    background: var(--primary);
+    border-radius: 50%;
+    opacity: 0;
+    transform: scale(0.6);
+    transition: var(--transition);
+}
+
+.btn-check:checked+.address-option .address-check {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.address-type {
+    align-self: flex-start;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.3rem 0.8rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--primary);
+    background: var(--primary-soft);
+}
+
+.btn-check:checked+.address-option .address-type {
+    background: #fff;
+}
+
+.address-type.type-work {
+    color: #b45309;
+    background: #fef3c7;
+}
+
+.address-type.type-other {
+    color: #475569;
+    background: #e2e8f0;
+}
+
+.address-option .address-name {
+    margin-top: 0.4rem;
+    font-size: 1rem;
+    color: var(--secondary);
+}
+
+.address-option .address-text {
+    font-size: 0.88rem;
+    color: var(--text-muted);
+    white-space: pre-line;
+}
+
+.address-option .address-phone {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--secondary);
+}
+
+.address-option .address-phone i {
+    color: var(--primary);
+    margin-right: 0.25rem;
+}
+
+.address-add-tile {
+    height: 100%;
+    min-height: 150px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: var(--primary);
+    text-decoration: none;
+    background: var(--primary-soft);
+    border: 2px dashed #c7d2fe;
+    border-radius: var(--radius);
+    transition: var(--transition);
+}
+
+.address-add-tile i {
+    font-size: 1.7rem;
+}
+
+.address-add-tile:hover {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #fff;
+}

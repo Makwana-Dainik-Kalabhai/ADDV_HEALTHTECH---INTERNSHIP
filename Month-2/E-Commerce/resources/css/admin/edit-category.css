@@ -1,0 +1,33 @@
+/* ==========================================================================
+   resources/css/admin/category-form.css — category edit form only (pure CSS)
+   (generic form styles live in admin.css)
+   ========================================================================== */
+
+/* Current image preview */
+.cat-preview {
+    position: relative;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    margin-bottom: 0.75rem;
+    display: grid;
+    place-items: center;
+    font-size: 2.6rem;
+    color: #fff;
+    background: linear-gradient(135deg, var(--primary), #7c3aed);
+    border-radius: var(--radius);
+}
+
+.cat-preview img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Slug prefix */
+.slug-prefix {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    background: var(--bg);
+}

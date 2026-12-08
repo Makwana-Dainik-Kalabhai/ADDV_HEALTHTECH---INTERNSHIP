@@ -1,0 +1,232 @@
+/* ==========================================================================
+   product-details.css — styles used only on product-details.html
+   (most layout comes from Bootstrap; shared pieces live in index.css,
+   layout.css and product-card.css)
+   ========================================================================== */
+
+.pd-section {
+    padding: 2rem 0 3rem;
+}
+
+.pd-breadcrumb .breadcrumb a {
+    color: var(--text-muted);
+}
+
+.pd-breadcrumb .breadcrumb a:hover {
+    color: var(--primary);
+}
+
+.pd-breadcrumb .breadcrumb-item.active {
+    color: var(--primary);
+    font-weight: 600;
+}
+
+/* ---------- Gallery ---------- */
+.pd-main-img {
+    position: relative;
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
+    background: #f1f5f9;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+}
+
+.pd-main-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.pd-main-img:hover img {
+    transform: scale(1.08);
+}
+
+.pd-main-img .discount-badge {
+    font-size: 0.85rem;
+    padding: 0.35rem 0.9rem;
+}
+
+.pd-thumb {
+    padding: 0;
+    overflow: hidden;
+    aspect-ratio: 1 / 1;
+    cursor: pointer;
+    background: #f1f5f9;
+    border: 2px solid var(--border);
+    border-radius: var(--radius-sm);
+    transition: var(--transition);
+}
+
+.pd-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.pd-thumb:hover {
+    border-color: var(--primary);
+    transform: translateY(-3px);
+}
+
+.pd-thumb.active {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px var(--primary-soft);
+}
+
+/* ---------- Info ---------- */
+.pd-brand {
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--primary);
+}
+
+.pd-title {
+    font-size: clamp(1.5rem, 3vw, 2.1rem);
+    margin: 0.3rem 0 0.6rem;
+}
+
+.pd-rating {
+    color: var(--accent);
+}
+
+.pd-rating a {
+    color: var(--text-muted);
+    font-size: 0.88rem;
+    margin-left: 0.4rem;
+}
+
+.pd-rating a:hover {
+    color: var(--primary);
+}
+
+.pd-price .now {
+    font-size: clamp(1.8rem, 4vw, 2.4rem);
+    font-weight: 800;
+    color: var(--secondary);
+}
+
+.pd-price .old {
+    font-size: 1.1rem;
+    color: var(--text-muted);
+    text-decoration: line-through;
+}
+
+.pd-price .off {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--success);
+}
+
+
+/* Quantity stepper */
+.qty-box {
+    width: 140px;
+}
+
+.qty-box .btn {
+    color: var(--secondary);
+    border-color: var(--border);
+    background: var(--surface);
+}
+
+.qty-box .btn:hover {
+    background: var(--primary-soft);
+    color: var(--primary);
+}
+
+.qty-box input {
+    font-weight: 600;
+    border-color: var(--border);
+    box-shadow: none;
+}
+
+.qty-box input:focus {
+    border-color: var(--primary);
+}
+
+/* Offers + delivery + trust */
+.pd-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.1rem 1.2rem;
+}
+
+.pd-box h3 {
+    font-size: 0.95rem;
+    margin-bottom: 0.7rem;
+}
+
+.pd-offers li {
+    display: flex;
+    gap: 0.6rem;
+    padding: 0.25rem 0;
+    font-size: 0.88rem;
+}
+
+.pd-offers i {
+    color: var(--accent-dark);
+    margin-top: 0.15rem;
+}
+
+.pd-trust {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.8rem;
+    text-align: center;
+}
+
+.pd-trust i {
+    display: block;
+    font-size: 1.5rem;
+    color: var(--primary);
+    margin-bottom: 0.2rem;
+}
+
+.pd-trust span {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    font-weight: 500;
+}
+
+#pinMessage:empty {
+    display: none;
+}
+
+/* ---------- Tabs ---------- */
+.pd-tabs .nav-link {
+    color: var(--text-muted);
+    font-weight: 600;
+    border-radius: 50px;
+    padding: 0.55rem 1.4rem;
+}
+
+.pd-tabs .nav-link:hover {
+    color: var(--primary);
+}
+
+.pd-tabs .nav-link.active {
+    background: var(--primary);
+    color: #fff;
+}
+
+.pd-tab-panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+}
+
+.pd-tab-panel .table th {
+    width: 32%;
+    color: var(--text-muted);
+    font-weight: 600;
+}
+
+/* Toast icon */
+#toastIcon {
+    color: var(--accent);
+}

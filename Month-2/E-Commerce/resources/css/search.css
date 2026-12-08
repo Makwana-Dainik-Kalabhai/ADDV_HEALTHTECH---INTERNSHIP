@@ -1,0 +1,182 @@
+/* ==========================================================================
+   search-dropdown.css — header search box + results dropdown only
+   Markup:  .search-box > form.search-form + #searchResults.search-results
+   Behaviour (search.js): fills #searchResults with AJAX results.
+   The dropdown opens while the search input is focused and closes with
+   Esc / click outside (.is-closed). The base .search-form (the input itself)
+   stays in layout.css.
+   ========================================================================== */
+
+/* ---------- Position ---------- */
+.search-box {
+    position: relative;
+    width: 100%;
+}
+
+.search-results {
+    position: absolute;
+    top: calc(100% + 12px);
+    /* gap below the search input */
+    left: 0;
+    right: 0;
+    /* full width of the box on mobile */
+    z-index: 1100;
+    /* above page content and the sticky header */
+    display: none;
+    max-height: 440px;
+    overflow-y: auto;
+    padding: 0.5rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: 0 20px 50px rgba(15, 23, 42, 0.18);
+    animation: searchDrop 0.2s ease;
+    scrollbar-width: thin;
+}
+
+/* Open while typing / focused, or when search.js marks it open */
+.search-box:focus-within .search-results,
+.search-results.is-open {
+    display: block;
+}
+
+/* Closed (Esc / click outside) or nothing to show */
+.search-results.is-closed,
+.search-results:empty {
+    display: none !important;
+}
+
+@keyframes searchDrop {
+    from {
+        opacity: 0;
+        transform: translateY(-8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Desktop: keep the input compact, let the list be wider and right-aligned */
+@media (min-width: 992px) {
+    .search-box {
+        max-width: 320px;
+        margin-left: auto;
+    }
+
+    .search-results {
+        left: auto;
+        right: 0;
+        width: 400px;
+    }
+}
+
+/* ---------- Section label ---------- */
+.search-label {
+    padding: 0.4rem 0.7rem 0.3rem;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+}
+
+/* ---------- Result item ---------- */
+.search-item {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    padding: 0.55rem 0.7rem;
+    border-radius: var(--radius-sm);
+    transition: var(--transition);
+}
+
+.search-item:hover,
+.search-item.active {
+    background: var(--primary-soft);
+    transform: translateX(3px);
+}
+
+.search-item img {
+    width: 52px;
+    height: 52px;
+    flex-shrink: 0;
+    object-fit: cover;
+    background: #f1f5f9;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+}
+
+.search-info {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    line-height: 1.3;
+}
+
+.search-name {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--secondary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.search-name mark {
+    padding: 0;
+    background: transparent;
+    color: var(--primary);
+    font-weight: 800;
+}
+
+.search-cat {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+}
+
+.search-price {
+    flex-shrink: 0;
+    padding: 0.25rem 0.65rem;
+    font-size: 0.82rem;
+    font-weight: 700;
+    white-space: nowrap;
+    color: var(--primary);
+    background: var(--primary-soft);
+    border-radius: 50px;
+    transition: var(--transition);
+}
+
+.search-item:hover .search-price,
+.search-item.active .search-price {
+    background: var(--primary);
+    color: #fff;
+}
+
+/* ---------- Loading / empty / error message ---------- */
+.search-status {
+    padding: 1.2rem 1rem;
+    text-align: center;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+}
+
+/* ---------- Footer link ---------- */
+.search-footer {
+    display: block;
+    margin-top: 0.4rem;
+    padding: 0.65rem;
+    text-align: center;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--primary);
+    background: var(--bg);
+    border-radius: var(--radius-sm);
+}
+
+.search-footer:hover {
+    background: var(--primary-soft);
+    color: var(--primary-dark);
+}

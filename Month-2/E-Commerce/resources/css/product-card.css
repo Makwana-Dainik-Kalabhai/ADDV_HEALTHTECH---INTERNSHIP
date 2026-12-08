@@ -1,0 +1,163 @@
+/* ==========================================================================
+   product-card.css — shared product card component
+   Used on the home page and the shop page. Base card look comes from
+   .card-vk in index.css (add both classes: class="card-vk product-card").
+   ========================================================================== */
+
+.product-card {
+    position: relative;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.product-img {
+    position: relative;
+    aspect-ratio: 1 / 1;
+    background: #f1f5f9;
+    overflow: hidden;
+}
+
+.product-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.product-card:hover .product-img img {
+    transform: scale(1.08);
+}
+
+.discount-badge {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    z-index: 2;
+    background: var(--danger);
+    color: #fff;
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 0.25rem 0.7rem;
+    border-radius: 50px;
+}
+
+.discount-badge.badge-new {
+    background: var(--success);
+}
+
+.discount-badge.badge-hot {
+    background: var(--accent);
+    color: var(--secondary);
+}
+
+.wishlist-btn {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    z-index: 2;
+    width: 36px;
+    height: 36px;
+    display: grid;
+    place-items: center;
+    background: #fff;
+    border: 0;
+    border-radius: 50%;
+    color: var(--text-muted);
+    box-shadow: var(--shadow-sm);
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.wishlist-btn:hover {
+    background: var(--primary-soft);
+    color: #fff;
+    transform: scale(1.1);
+}
+
+.product-body {
+    padding: 1.1rem;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.product-cat {
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--text-muted);
+}
+
+.product-title {
+    font-size: 1rem;
+    font-weight: 600;
+    margin: 0.3rem 0 0.4rem;
+    color: var(--secondary);
+}
+
+.product-title a:hover {
+    color: var(--primary);
+}
+
+.rating {
+    color: var(--accent);
+    font-size: 0.82rem;
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    margin-bottom: 0.6rem;
+}
+
+.rating span {
+    color: var(--text-muted);
+    margin-left: 6px;
+    font-size: 0.78rem;
+}
+
+.price {
+    display: flex;
+    align-items: baseline;
+    gap: 0.6rem;
+    margin-bottom: 1rem;
+    margin-top: auto;
+}
+
+.price .now {
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: var(--secondary);
+}
+
+.price .old {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    text-decoration: line-through;
+}
+
+.add-cart, .view-cart {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.65rem;
+    font-weight: 600;
+    font-size: 0.9rem;
+    cursor: pointer;
+    background: var(--primary-soft);
+    color: var(--primary);
+    border: 0;
+    border-radius: var(--radius-sm);
+    transition: var(--transition);
+}
+
+.view-cart {
+    color: var(--secondary);
+}
+
+.add-cart:hover {
+    background: var(--primary);
+    color: #fff;
+}

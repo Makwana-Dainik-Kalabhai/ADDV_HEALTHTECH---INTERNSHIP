@@ -1,0 +1,130 @@
+.form-section-title {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 1.25rem;
+}
+
+.form-section-title i {
+    color: var(--primary);
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px var(--primary-soft);
+}
+
+.form-check-input:checked {
+    background-color: var(--primary);
+    border-color: var(--primary);
+}
+
+/* Selling price note */
+.price-note {
+    padding: 0.75rem 1rem;
+    font-size: 0.9rem;
+    background: var(--primary-soft);
+    border-radius: var(--radius-sm);
+}
+
+.price-note i {
+    color: var(--primary);
+    margin-right: 0.3rem;
+}
+
+/* Existing image tiles */
+.img-tile {
+    position: relative;
+    overflow: hidden;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+}
+
+.remove-input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.img-box {
+    position: relative;
+    aspect-ratio: 1 / 1;
+    background: #f1f5f9;
+}
+
+.img-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: var(--transition);
+}
+
+.img-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding: 0.5rem 0.6rem;
+}
+
+.remove-label {
+    cursor: pointer;
+    color: var(--text-muted);
+}
+
+.remove-label:hover {
+    color: var(--danger);
+}
+
+.removed-label {
+    position: absolute;
+    inset: auto 0 0 0;
+    padding: 0.3rem;
+    display: none;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-align: center;
+    color: #fff;
+    background: rgba(239, 68, 68, 0.9);
+}
+
+.remove-input:checked~.img-box img {
+    opacity: 0.35;
+    filter: grayscale(1);
+}
+
+.remove-input:checked~.img-box .removed-label {
+    display: block;
+}
+
+.remove-input:checked~.img-actions .remove-label {
+    color: var(--danger);
+    font-weight: 600;
+}
+
+/* Upload box */
+.upload-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.2rem;
+    padding: 1.5rem 1rem;
+    text-align: center;
+    cursor: pointer;
+    color: var(--primary);
+    background: var(--primary-soft);
+    border: 2px dashed #c7d2fe;
+    border-radius: var(--radius);
+    transition: var(--transition);
+}
+
+.upload-box i {
+    font-size: 2rem;
+}
+
+.upload-box:hover {
+    background: #e0e7ff;
+    border-color: var(--primary);
+}

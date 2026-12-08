@@ -1,0 +1,163 @@
+/* ==========================================================================
+   resources/css/admin/product-show.css — read-only product details page
+   Shared admin styles live in admin.css.
+   ========================================================================== */
+
+/* Gallery */
+.show-main {
+    position: relative;
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
+    background: #f1f5f9;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+}
+
+.show-main img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.show-ph {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    font-size: 3rem;
+    color: var(--text-muted);
+}
+
+.show-ph span {
+    font-size: 0.9rem;
+}
+
+.show-off {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    font-size: 0.85rem;
+    padding: 0.4rem 0.8rem;
+}
+
+.thumb-btn {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    padding: 0;
+    overflow: hidden;
+    cursor: pointer;
+    background: #f1f5f9;
+    border: 2px solid var(--border);
+    border-radius: var(--radius-sm);
+    transition: var(--transition);
+}
+
+.thumb-btn img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.thumb-btn:hover {
+    border-color: #a5b4fc;
+    transform: translateY(-2px);
+}
+
+.thumb-btn.active {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px var(--primary-soft);
+}
+
+/* Price */
+.show-price {
+    font-size: clamp(1.8rem, 4vw, 2.4rem);
+    font-weight: 800;
+    color: var(--secondary);
+    line-height: 1.1;
+}
+
+/* Quick facts */
+.fact-card {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 0.1rem;
+    padding: 1rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-sm);
+    transition: var(--transition);
+}
+
+.fact-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow);
+}
+
+.fact-card i {
+    font-size: 1.2rem;
+    color: var(--primary);
+}
+
+.fact-card small {
+    color: var(--text-muted);
+    font-size: 0.75rem;
+}
+
+.fact-card strong {
+    font-size: 1.15rem;
+    color: var(--secondary);
+}
+
+/* Sections */
+.detail-title {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+}
+
+.detail-title i {
+    color: var(--primary);
+}
+
+.desc-text {
+    white-space: pre-line;
+    line-height: 1.8;
+}
+
+/* Key / value list */
+.info-list>div {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.65rem 0;
+    font-size: 0.9rem;
+    border-bottom: 1px dashed var(--border);
+}
+
+.info-list>div:last-child {
+    border-bottom: 0;
+}
+
+.info-list dt {
+    flex-shrink: 0;
+    font-weight: 500;
+    color: var(--text-muted);
+}
+
+.info-list dd {
+    margin: 0;
+    font-weight: 600;
+    color: var(--secondary);
+    text-align: right;
+}
+
+.info-list code {
+    font-size: 0.8rem;
+    color: var(--primary);
+}

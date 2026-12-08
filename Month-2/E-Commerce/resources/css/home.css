@@ -1,0 +1,374 @@
+/* ==========================================================================
+   home.css — styles used only on index.html (home page)
+   Hero · Categories · Offer banner · Why choose us · Latest deals
+   ========================================================================== */
+
+/* ---------- Hero ---------- */
+.hero {
+    position: relative;
+    overflow: hidden;
+    color: #fff;
+    background: radial-gradient(circle at 80% 20%, rgba(124, 58, 237, 0.55), transparent 45%),
+        linear-gradient(135deg, var(--secondary) 0%, #1e1b4b 100%);
+    padding: 4rem 0;
+}
+
+.hero::before {
+    content: "";
+    position: absolute;
+    width: 420px;
+    height: 420px;
+    right: -120px;
+    bottom: -160px;
+    background: var(--accent);
+    opacity: 0.12;
+    border-radius: 50%;
+    filter: blur(30px);
+}
+
+.hero h1 {
+    color: #fff;
+    font-size: clamp(2.1rem, 5vw, 3.6rem);
+    font-weight: 800;
+    margin-bottom: 1.1rem;
+}
+
+.hero h1 .highlight {
+    color: var(--accent);
+}
+
+.hero p.lead {
+    color: #cbd5e1;
+    font-size: 1.1rem;
+    max-width: 520px;
+    margin-bottom: 2rem;
+}
+
+.hero-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    padding: 0.35rem 1rem;
+    border-radius: 50px;
+    font-size: 0.85rem;
+    margin-bottom: 1.2rem;
+}
+
+.hero-stats {
+    display: flex;
+    gap: 2rem;
+    margin-top: 2.5rem;
+    flex-wrap: wrap;
+}
+
+.hero-stats strong {
+    display: block;
+    font-size: 1.5rem;
+    color: var(--accent);
+}
+
+.hero-stats span {
+    font-size: 0.85rem;
+    color: #94a3b8;
+}
+
+.hero-image-wrap {
+    position: relative;
+}
+
+.hero-image {
+    width: 100%;
+    height: 420px;
+    object-fit: cover;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lg);
+    animation: float 6s ease-in-out infinite;
+}
+
+.hero-chip {
+    position: absolute;
+    background: #fff;
+    color: var(--secondary);
+    padding: 0.6rem 1rem;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-lg);
+    font-size: 0.85rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.hero-chip i {
+    color: var(--primary);
+    font-size: 1.2rem;
+}
+
+.hero-chip.chip-1 {
+    left: -10px;
+    bottom: 40px;
+    animation: float 5s ease-in-out infinite;
+}
+
+.hero-chip.chip-2 {
+    right: -6px;
+    top: 30px;
+    animation: float 7s ease-in-out infinite reverse;
+}
+
+@keyframes float {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-12px);
+    }
+}
+
+@media (max-width: 767.98px) {
+    .hero {
+        padding: 2.5rem 0 3rem;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .hero-image {
+        height: 280px;
+    }
+
+    .hero-chip {
+        font-size: 0.75rem;
+        padding: 0.4rem 0.7rem;
+    }
+
+    .hero-chip.chip-1 {
+        left: 6px;
+    }
+
+    .hero-chip.chip-2 {
+        right: 6px;
+    }
+}
+
+/* ---------- Category cards ---------- */
+.category-card {
+    position: relative;
+    display: block;
+    height: 190px;
+    overflow: hidden;
+    border-radius: var(--radius);
+    background: var(--secondary-soft);
+    box-shadow: var(--shadow-sm);
+}
+
+.category-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.8;
+    transition: transform 0.6s ease, opacity 0.3s ease;
+}
+
+.category-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(15, 23, 42, 0.85), transparent 65%);
+}
+
+.category-card .cat-info {
+    position: absolute;
+    left: 1rem;
+    right: 1rem;
+    bottom: 0.9rem;
+    z-index: 2;
+    color: #fff;
+}
+
+.category-card h3 {
+    color: #fff;
+    font-size: 1.05rem;
+    margin: 0;
+}
+
+.category-card small {
+    color: #cbd5e1;
+    font-size: 0.78rem;
+}
+
+.category-card:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-lg);
+}
+
+.category-card:hover img {
+    transform: scale(1.1);
+    opacity: 1;
+}
+
+/* ---------- Special offer banner ---------- */
+.offer-banner {
+    position: relative;
+    overflow: hidden;
+    color: #fff;
+    border-radius: var(--radius-lg);
+    background: linear-gradient(120deg, var(--primary-dark), var(--primary) 55%, #7c3aed);
+    padding: 3rem 1.5rem;
+}
+
+.offer-banner::before,
+.offer-banner::after {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.offer-banner::before {
+    width: 300px;
+    height: 300px;
+    top: -120px;
+    right: -60px;
+}
+
+.offer-banner::after {
+    width: 200px;
+    height: 200px;
+    bottom: -90px;
+    left: 30%;
+}
+
+.offer-banner>* {
+    position: relative;
+    z-index: 1;
+}
+
+.offer-banner h2 {
+    color: #fff;
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+}
+
+.offer-banner h2 span {
+    color: var(--accent);
+}
+
+.offer-banner p {
+    color: #e0e7ff;
+    max-width: 520px;
+}
+
+.offer-code {
+    display: inline-block;
+    border: 2px dashed var(--accent);
+    color: var(--accent);
+    padding: 0.4rem 1.1rem;
+    border-radius: var(--radius-sm);
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    margin-bottom: 1.5rem;
+}
+
+.offer-img {
+    width: 100%;
+    max-height: 300px;
+    object-fit: cover;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-lg);
+}
+
+@media (min-width: 768px) {
+    .offer-banner {
+        padding: 3.5rem 3.5rem;
+    }
+}
+
+/* ---------- Why choose us ---------- */
+.feature-box {
+    height: 100%;
+    text-align: center;
+    padding: 2rem 1.3rem;
+}
+
+.feature-box:hover {
+    box-shadow: var(--shadow);
+    border-color: var(--primary);
+}
+
+.feature-icon {
+    width: 68px;
+    height: 68px;
+    margin: 0 auto 1.1rem;
+    display: grid;
+    place-items: center;
+    font-size: 1.7rem;
+    color: var(--primary);
+    background: var(--primary-soft);
+    border-radius: 50%;
+    transition: var(--transition);
+}
+
+.feature-box:hover .feature-icon {
+    background: var(--primary);
+    color: #fff;
+    transform: rotateY(180deg);
+}
+
+.feature-box h3 {
+    font-size: 1.1rem;
+    margin-bottom: 0.4rem;
+}
+
+.feature-box p {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    margin: 0;
+}
+
+/* ---------- Latest deals (extras on top of product-card) ---------- */
+.deal-card .product-img {
+    aspect-ratio: 4 / 3;
+}
+
+.deal-timer {
+    position: absolute;
+    left: 12px;
+    right: 12px;
+    bottom: 12px;
+    z-index: 2;
+    background: rgba(15, 23, 42, 0.85);
+    color: #fff;
+    text-align: center;
+    font-size: 0.78rem;
+    padding: 0.35rem;
+    border-radius: var(--radius-sm);
+}
+
+.deal-timer i {
+    color: var(--accent);
+}
+
+.progress-slim {
+    height: 6px;
+    background: var(--border);
+    border-radius: 50px;
+    overflow: hidden;
+    margin-bottom: 0.9rem;
+}
+
+.progress-slim span {
+    display: block;
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent), var(--danger));
+    border-radius: 50px;
+}
+
+.stock-note {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    margin-bottom: 0.3rem;
+}
