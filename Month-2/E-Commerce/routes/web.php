@@ -32,6 +32,8 @@ use Illuminate\Support\Facades\Route;
 Route::prefix("/")->group(function () {
     Route::get("/", [HomeController::class, "index"])->name("index");
 
+    Route::view("/shopping-assistance", "shopping-assistance")->name("shopping-assistant");
+
     Route::view("/shop", 'shop')->name("shop");
     Route::get("/categories", [CategoryController::class, "getCategories"])->name("categories");
     Route::view("/about", ".about");
@@ -158,7 +160,7 @@ Route::middleware(AdminMiddleware::class)->prefix("/admin")->group(function () {
             "total_products" => Product::count(),
             "orders" => Order::orderByDesc("created_at")->get(),
             "products" => Product::whereBetween("stock", [1, 6])->get(),
-            "new_customers"=>User::orderByDesc("created_at")->get()
+            "new_customers" => User::orderByDesc("created_at")->get()
         ]);
     })->name("admin.dashboard");
 
